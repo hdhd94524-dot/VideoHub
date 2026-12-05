@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pages="clr-namespace:VideoHub.Pages"
+             x:Class="VideoHub.Pages.HomePage"
+             Title="VideoHub"
+             BackgroundColor="#12121A">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="14" RowSpacing="10">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <Label x:Name="UserLabel" TextColor="#B0B0C0" VerticalOptions="Center" />
+            <Button Grid.Column="1" Text="Выйти" Clicked="OnLogout" BackgroundColor="#2A2A3A" TextColor="White" />
+        </Grid>
+
+        <SearchBar Grid.Row="1" x:Name="SearchBox" Placeholder="Поиск по названию" TextChanged="OnSearchChanged" TextColor="White" PlaceholderColor="#80809A" />
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button Grid.Column="0" x:Name="TabAll" Text="Все" Clicked="OnTabAll" TextColor="White" />
+            <Button Grid.Column="1" x:Name="TabFav" Text="★ Избранное" Clicked="OnTabFav" TextColor="White" />
+            <Button Grid.Column="2" x:Name="TabHistory" Text="История" Clicked="OnTabHistory" TextColor="White" />
+        </Grid>
+
+        <CollectionView Grid.Row="3" x:Name="VideoList" SelectionMode="Single" SelectionChanged="OnSelected">
+            <CollectionView.EmptyView>
+                <Label Text="Здесь пока пусто" TextColor="#80809A" HorizontalOptions="Center" Margin="0,40" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="pages:VideoRow">
+                    <Border Margin="0,4" Padding="12" StrokeThickness="0" BackgroundColor="#1F1F2B">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="{Binding Title}" TextColor="White" FontSize="17" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Subtitle}" TextColor="#8E8EA0" FontSize="12" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="{Binding FavText}" Clicked="OnFav" BackgroundColor="Transparent" TextColor="#FFD54F" FontSize="22" />
+                            <Button Grid.Column="2" Text="🗑" Clicked="OnDelete" IsVisible="{Binding CanDelete}" BackgroundColor="Transparent" TextColor="White" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="＋ По ссылке" Clicked="OnAddLink" BackgroundColor="#7C4DFF" TextColor="White" />
+            <Button Grid.Column="1" Text="＋ Из файла" Clicked="OnAddFile" BackgroundColor="#7C4DFF" TextColor="White" />
+        </Grid>
+    </Grid>
+</ContentPage>

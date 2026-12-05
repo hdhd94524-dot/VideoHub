@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VideoHub.Pages.AuthPage"
+             Title="VideoHub"
+             BackgroundColor="#12121A"
+             NavigationPage.HasNavigationBar="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="28" Spacing="14" MaximumWidthRequest="420" VerticalOptions="Center">
+            <Label Text="▶ VideoHub" FontSize="34" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+            <Label x:Name="SubtitleLabel" Text="Войдите в аккаунт" TextColor="#B0B0C0" HorizontalOptions="Center" />
+
+            <Entry x:Name="UserEntry" Placeholder="Логин" TextColor="White" PlaceholderColor="#80809A" ReturnType="Next" />
+            <Entry x:Name="PassEntry" Placeholder="Пароль" IsPassword="True" TextColor="White" PlaceholderColor="#80809A" Completed="OnSubmit" />
+            <Entry x:Name="ConfirmEntry" Placeholder="Повторите пароль" IsPassword="True" IsVisible="False" TextColor="White" PlaceholderColor="#80809A" Completed="OnSubmit" />
+
+            <Label x:Name="ErrorLabel" TextColor="#FF6B6B" IsVisible="False" HorizontalTextAlignment="Center" />
+
+            <Button x:Name="SubmitButton" Text="Войти" Clicked="OnSubmit" BackgroundColor="#7C4DFF" TextColor="White" CornerRadius="10" />
+            <Button x:Name="ToggleButton" Text="Нет аккаунта? Зарегистрироваться" Clicked="OnToggle" BackgroundColor="Transparent" TextColor="#B39DFF" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
